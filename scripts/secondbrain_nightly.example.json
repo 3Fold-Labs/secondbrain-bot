@@ -1,0 +1,21 @@
+{
+  "vault": "/absolute/path/to/the/obsidian/vault",
+  "timezone": "America/New_York",
+  "max_files_per_run": 50,
+  "max_depth": 1,
+  "settle_seconds": 0,
+  "sources": [
+    {"name": "Downloads", "path": "/absolute/path/to/Downloads"},
+    {"name": "Desktop", "path": "/absolute/path/to/Desktop"},
+    {"name": "Documents", "path": "/absolute/path/to/Documents"}
+  ],
+  "chat_sources": [],
+  "secret_policy": "redact",
+  "projects": [],
+  "redact_originals": {"enabled": false, "file_timeout_s": 14400, "max_file_bytes": 4294967296, "max_line_bytes": 2147483648, "in_use_minutes": 30},
+  "wrapup": {"age_hours": 48, "used_within_hours": 24, "max_bytes": 1073741824, "retired_title_prefixes": ["OLD-"]},
+  "health": {"due_time": "23:00", "grace_minutes": 60, "stale_hours": 1, "wake_on_problem": false},
+  "vault_backup_dir": "",
+  "exclude_patterns": [],
+  "private_name_patterns": []
+}

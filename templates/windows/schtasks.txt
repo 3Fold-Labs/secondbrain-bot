@@ -1,0 +1,22 @@
+Windows Task Scheduler
+
+Preferred: fill in the placeholders in windows-task.xml
+  __PYTHON__   recorded interpreter (py -3 or full path; not the Store stub)
+  __SCRIPT__   full path to secondbrain_nightly.py
+  __CONFIG__   full path to secondbrain_nightly.json
+  __WORKDIR__  directory that contains the script and config
+
+Then register:
+  schtasks /Create /TN "SecondBrain Nightly" /XML "windows-task.xml" /F
+
+The XML sets StartWhenAvailable to true so a missed 23:00 run starts when the
+computer is next on.
+
+One-line fallback (StartWhenAvailable is not set by this form):
+  schtasks /Create /TN "SecondBrain Nightly" /SC DAILY /ST 23:00 /TR "\"__PYTHON__\" -I \"__SCRIPT__\" --config \"__CONFIG__\"" /F
+
+To run once now:
+  schtasks /Run /TN "SecondBrain Nightly"
+
+To remove:
+  schtasks /Delete /TN "SecondBrain Nightly" /F

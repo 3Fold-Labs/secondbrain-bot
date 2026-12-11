@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>local.secondbrain.health</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>__PYTHON__</string>
+        <string>-I</string>
+        <string>__SCRIPT__</string>
+        <string>--config</string>
+        <string>__CONFIG__</string>
+        <string>--check-health</string>
+        <string>--notify</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>__WORKDIR__</string>
+    <key>StartInterval</key>
+    <integer>3600</integer>
+    <key>RunAtLoad</key>
+    <false/>
+    <key>ProcessType</key>
+    <string>Background</string>
+    <key>Nice</key>
+    <integer>10</integer>
+    <key>StandardOutPath</key>
+    <string>__WORKDIR__/secondbrain-health.log</string>
+    <key>StandardErrorPath</key>
+    <string>__WORKDIR__/secondbrain-health.log</string>
+</dict>
+</plist>

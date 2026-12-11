@@ -1,0 +1,9 @@
+[Unit]
+Description=SecondBrain hourly health check
+After=default.target
+
+[Service]
+Type=oneshot
+ExecStart=__PYTHON__ -I __SCRIPT__ --config __CONFIG__ --check-health --notify
+WorkingDirectory=__WORKDIR__
+Nice=10

@@ -1,0 +1,10 @@
+[Unit]
+Description=SecondBrain hourly health check timer
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+Unit=secondbrain-health.service
+
+[Install]
+WantedBy=timers.target

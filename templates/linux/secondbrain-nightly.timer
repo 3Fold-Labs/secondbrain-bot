@@ -1,0 +1,10 @@
+[Unit]
+Description=SecondBrain nightly intake timer
+
+[Timer]
+OnCalendar=*-*-* 23:00:00
+Persistent=true
+Unit=secondbrain-nightly.service
+
+[Install]
+WantedBy=timers.target

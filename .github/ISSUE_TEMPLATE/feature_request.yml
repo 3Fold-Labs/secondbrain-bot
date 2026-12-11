@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest a change to the template scripts, docs, or skills.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues for ideas are welcome. This project does not accept outside pull requests right now.
+        Leave vault contents, keys, and other private data out of the issue.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you want the template to do?
+    validations:
+      required: true

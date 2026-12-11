@@ -1,0 +1,9 @@
+[Unit]
+Description=SecondBrain nightly intake
+After=default.target
+
+[Service]
+Type=oneshot
+ExecStart="__PYTHON__" -I "__SCRIPT__" --config "__CONFIG__"
+WorkingDirectory=__WORKDIR__
+Nice=10

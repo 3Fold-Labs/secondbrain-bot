@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a bug in the template scripts, docs, or skills.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Leave vault contents, keys, and other private data out of the issue.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The release tag you pinned, and the output of --version if you ran a script.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Windows
+        - Linux
+        - Other
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: false

@@ -1,0 +1,11 @@
+Linux cron
+
+Add this line with `crontab -e` after replacing the placeholders:
+
+0 23 * * * "__PYTHON__" -I "__SCRIPT__" --config "__CONFIG__" >> "__WORKDIR__/secondbrain-nightly.log" 2>&1
+
+Cron uses the user timezone. It will not run while the machine is off; the
+script includes older unseen files when the last finished run was more than a
+day ago, so the next 23:00 run (or a manual run) catches up within the cap.
+
+To remove the line, edit the crontab again and delete it.

@@ -1,0 +1,24 @@
+Linux systemd user timer (Persistent=true catch-up)
+
+Replace placeholders in the sibling .service and .timer files:
+  __PYTHON__   recorded interpreter, absolute path (Python 3.9+)
+  __SCRIPT__   full path to secondbrain_nightly.py
+  __CONFIG__   full path to secondbrain_nightly.json
+  __WORKDIR__  directory that contains the script and config
+
+Install for the current user:
+  mkdir -p ~/.config/systemd/user
+  cp linux-secondbrain-nightly.service ~/.config/systemd/user/secondbrain-nightly.service
+  cp linux-secondbrain-nightly.timer ~/.config/systemd/user/secondbrain-nightly.timer
+  systemctl --user daemon-reload
+  systemctl --user enable --now secondbrain-nightly.timer
+
+Persistent=true starts a missed run when the machine is next on.
+
+To run once now:
+  systemctl --user start secondbrain-nightly.service
+
+To remove:
+  systemctl --user disable --now secondbrain-nightly.timer
+  rm ~/.config/systemd/user/secondbrain-nightly.service ~/.config/systemd/user/secondbrain-nightly.timer
+  systemctl --user daemon-reload

@@ -1,0 +1,43 @@
+macOS LaunchAgent
+
+Replace the placeholders in macos.plist (XML-escape & < > in paths first as
+&amp; &lt; &gt;):
+  __PYTHON__   recorded interpreter, absolute path (prefer /usr/bin/python3 if
+               3.9+, /opt/homebrew/bin/python3 or /usr/local/bin/python3; avoid
+               version-manager paths such as mise, pyenv, asdf or conda)
+  __SCRIPT__   full path to secondbrain_nightly.py
+  __CONFIG__   full path to secondbrain_nightly.json
+  __WORKDIR__  directory that contains the script and config
+
+Copy the filled-in file to:
+  ~/Library/LaunchAgents/local.secondbrain.nightly.plist
+
+Check it, then load it (enable before bootstrap):
+  plutil -lint ~/Library/LaunchAgents/local.secondbrain.nightly.plist
+  launchctl bootout gui/$UID/local.secondbrain.nightly 2>/dev/null
+  launchctl enable gui/$UID/local.secondbrain.nightly
+  launchctl bootstrap gui/$UID ~/Library/LaunchAgents/local.secondbrain.nightly.plist
+
+StartCalendarInterval runs at 23:00 local. RunAtLoad starts a run when the agent
+is loaded: bootstrap runs it right away (it writes its own -HHMM report if that
+date already has one, so the first scheduled night may find little new), and
+again at login. launchd does not fire calendar jobs while the Mac is asleep;
+the script itself also includes older unseen files when the last finished run
+was more than a day ago.
+
+Full Disk Access: macOS may block Desktop, Downloads, and Documents for the
+job even when Terminal can read them. Grant it in System Settings > Privacy
+and Security > Full Disk Access to the path
+  "__PYTHON__" -c "import sys; print(sys.executable)"
+prints (for /usr/bin/python3 that is
+/Library/Developer/CommandLineTools/usr/bin/python3). If the check below still
+shows "Operation not permitted", also grant __PYTHON__ itself. Real check after install:
+  launchctl kickstart gui/$UID/local.secondbrain.nightly
+then read __WORKDIR__/secondbrain-nightly.log and the newest report's
+## Errors for "Operation not permitted". Name each blocked folder to the owner
+by full path; never treat it as empty. After granting access, kickstart and
+check again. A quick manual probe:
+  "__PYTHON__" -I "__SCRIPT__" --config "__CONFIG__" --probe-access
+
+To unload:
+  launchctl bootout gui/$UID/local.secondbrain.nightly

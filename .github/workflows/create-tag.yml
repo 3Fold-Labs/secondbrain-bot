@@ -1,0 +1,42 @@
+name: Create version tag
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'VERSION'
+  workflow_dispatch:
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Create tag from VERSION if missing
+        run: |
+          set -euo pipefail
+          raw="$(tr -d ' \t\r\n' < VERSION)"
+          if [ -z "$raw" ]; then
+            echo "VERSION is empty"
+            exit 1
+          fi
+          TAG="v${raw}"
+          case "$TAG" in
+            v[0-9]*.[0-9]*.[0-9]*) ;;
+            *)
+              echo "VERSION does not look like a release number: ${raw}"
+              exit 1
+              ;;
+          esac
+          # Match this tag only. A higher tag such as v0.2.4 is not this tag.
+          listed="$(git ls-remote --tags origin "refs/tags/${TAG}")"
+          if printf '%s\n' "$listed" | awk '{print $2}' | grep -qx "refs/tags/${TAG}"; then
+            echo "tag ${TAG} already exists"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag "${TAG}"
+          git push origin "refs/tags/${TAG}"
